@@ -9,8 +9,6 @@ import java.util.List;
 import java.util.Map;
 
 import static utils.AuthHelper.bypass;
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class ArticlesUiTests extends BaseUiTest {
@@ -44,30 +42,13 @@ public class ArticlesUiTests extends BaseUiTest {
         String body = "Some random text";
         List<String> tagList = List.of("beginners", "java", "test");
 
-        editorPage.titleInput.setValue(articleName);
-        editorPage.descriptionInput.setValue(description);
-        editorPage.bodyInput.setValue(body);
+        editorPage.createArticle(articleName, description, body, tagList);
 
-        for (String tag : tagList) {
-            editorPage.tagsInput.setValue(tag).pressEnter();
-        }
+        editorPage.openArticlePage();
 
-        editorPage.publishButton.click();
+        articlePage.checkIfArticleOk(articleName, body, tagList, username);
 
-        articlePage.title.shouldBe(visible).shouldHave(text(articleName));
-        articlePage.content.shouldHave(text(body));
-        articlePage.authorName.shouldHave(text(username));
-
-        for (String tag : tagList) {
-            articlePage.tagList.shouldHave(text(tag));
-        }
-
-        articlePage.editButton
-                .shouldBe(visible)
-                .shouldHave(text("Edit Article"));
-        articlePage.deleteButton
-                .shouldBe(visible)
-                .shouldHave(text("Delete Article"));
+        articlePage.checkIfArticleEditable();
     }
 
     @Test(description = "Попытка создания статьи без названия")
@@ -77,18 +58,11 @@ public class ArticlesUiTests extends BaseUiTest {
         String body = "Some random text";
         List<String> tagList = List.of("beginners", "java", "test");
 
-        editorPage.descriptionInput.setValue(description);
-        editorPage.bodyInput.setValue(body);
+        editorPage.createArticle("", description, body, tagList);
 
-        for (String tag : tagList) {
-            editorPage.tagsInput.setValue(tag).pressEnter();
-        }
+        editorPage.verifyError("title can't be blank");
 
-        editorPage.publishButton.click();
-
-        editorPage.errorMessages.shouldBe(visible)
-                .shouldHave(text("title can't be blank"));
-        editorPage.titleInput.shouldBe(visible);
+        editorPage.checkInput();
     }
 
 }

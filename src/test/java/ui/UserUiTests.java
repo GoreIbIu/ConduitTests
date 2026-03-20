@@ -5,7 +5,6 @@ import pages.MainPage;
 import org.testng.annotations.Test;
 
 import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.Condition.*;
 
 
 public class UserUiTests extends BaseUiTest {
@@ -22,17 +21,11 @@ public class UserUiTests extends BaseUiTest {
 
         open("/");
 
-        mainPage.signInLink.click();
+        mainPage.openLoginPage();
 
-        loginPage.emailInput.setValue(email);
-        loginPage.passwordInput.setValue(password);
+        loginPage.login(email, password);
 
-        loginPage.submitButton.click();
-
-        mainPage.signInLink.should(disappear);
-        mainPage.profileLink
-                .shouldBe(visible)
-                .shouldHave(text(username));
+        mainPage.checkUserLoggedIn(username);
     }
 
     @Test(description = "Попытка аутентификации с неверными данными")
@@ -43,18 +36,12 @@ public class UserUiTests extends BaseUiTest {
 
         open("/");
 
-        mainPage.signInLink.click();
+        mainPage.openLoginPage();
 
-        loginPage.emailInput.setValue(email);
-        loginPage.passwordInput.setValue(password);
+        loginPage.login(email, password);
 
-        loginPage.submitButton.click();
-
-        loginPage.errorMessages
-                .shouldBe(visible)
-                .shouldHave(text("credentials invalid"));
-        mainPage.signInLink.shouldBe(visible);
-        mainPage.signUpLink.shouldBe(visible);
+        loginPage.verifyError("credentials invalid");
+        mainPage.verifyUserNotLoggedIn();
     }
 
 }
