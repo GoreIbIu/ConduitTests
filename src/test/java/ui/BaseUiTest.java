@@ -1,7 +1,9 @@
 package ui;
 
 import com.codeborne.selenide.Configuration;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
+import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public class BaseUiTest {
 
@@ -15,4 +17,8 @@ public class BaseUiTest {
         Configuration.headless = true;
     }
 
+    @AfterMethod
+    public void tearDown() {
+        closeWebDriver();
+    }
 }
