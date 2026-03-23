@@ -17,8 +17,8 @@ public class EditorPage {
     public SelenideElement publishButton = $("button.btn-primary");
     public SelenideElement errorMessages = $(".error-messages");
 
-    @Step("Создание статьи с указанными параметрами")
-    public void  createArticle(String title, String description, String body, List<String> tagList) {
+    @Step("Заполнить параметры статьи")
+    public void fillArticleData(String title, String description, String body, List<String> tagList) {
 
         titleInput.setValue(title);
         descriptionInput.setValue(description);
@@ -30,8 +30,8 @@ public class EditorPage {
 
     }
 
-    @Step("Перейти на страницу статьи")
-    public void openArticlePage() {
+    @Step("Нажать на кнопку \"Publish Article\"")
+    public void submitArticle() {
         publishButton.click();
     }
 
