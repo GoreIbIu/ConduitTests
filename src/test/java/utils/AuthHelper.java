@@ -33,4 +33,24 @@ public class AuthHelper {
                 );
     }
 
+    public static void registerNewUser(String username,String email, String password) {
+
+        Map<String, Object> regCredentials = new HashMap<>();
+        regCredentials.put("email", email);
+        regCredentials.put("password", password);
+        regCredentials.put("username", username);
+
+        Map<String, Object> userRegisterData = Map.of("user", regCredentials);
+
+        given()
+                .log().ifValidationFails()
+                .contentType(ContentType.JSON)
+                .body(userRegisterData)
+                .when()
+                .post("https://api.realworld.show/api/users")
+                .then()
+                .log().ifValidationFails()
+                .statusCode(201);
+    }
+
 }
